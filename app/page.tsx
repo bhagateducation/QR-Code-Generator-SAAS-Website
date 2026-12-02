@@ -9,15 +9,15 @@ import { LiveDemo, SwapDemo, TypeGrid } from "@/components/SiteDemo";
 import AgentTool from "@/components/AgentTool";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { QR_TYPES } from "@/lib/qr-types";
-import { COMPANY, CONTACT_EMAIL, COMPANY_URL, PROFILES, DESCRIPTION } from "@/lib/public-discovery";
+import { COMPANY, CONTACT_URL, COMPANY_URL, PROFILES, DESCRIPTION } from "@/lib/public-discovery";
 
 const tone = (value: string) => ({ "--tone": value }) as React.CSSProperties;
 const week = [38, 52, 44, 71, 63, 88, 100];
 // The page is rebuilt at most once a minute, and straight away when the owner saves it in the panel.
 export const revalidate = 60;
 
-const title = `${BRAND} — Free Link, Text, Wi-Fi, Image & Book QR Codes`;
-const description = DESCRIPTION;
+const title = `Dynamic QR Code Generator: Edit After Printing, Track Scans`;
+const description = "Create dynamic QR codes for links, Wi-Fi, PDFs, menus and books. Change where a printed code leads, track every scan and manage your team in one workspace.";
 const siteOrigin = getSiteOrigin();
 
 export const metadata: Metadata = {
@@ -64,13 +64,15 @@ export default async function Home() {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Organization", "@id": new URL("#organization", siteOrigin).href,
-        name: COMPANY, url: COMPANY_URL, email: CONTACT_EMAIL, sameAs: PROFILES,
+        name: COMPANY, url: COMPANY_URL, sameAs: PROFILES,
+        contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: CONTACT_URL },
         ...(telephone && { telephone }), ...(address && { address }) },
       { "@type": "WebSite", name: BRAND, url: siteOrigin.href,
         publisher: { "@id": new URL("#organization", siteOrigin).href } },
       { "@type": "SoftwareApplication", name: BRAND, url: siteOrigin.href,
         description, applicationCategory: "BusinessApplication", operatingSystem: "Web",
         featureList: QR_TYPES.map((type) => type.name),
+        offers: plans.map((plan) => ({ "@type": "Offer", name: plan.name, price: (plan.pricePaise / 100).toFixed(2), priceCurrency: "INR" })),
         publisher: { "@id": new URL("#organization", siteOrigin).href } },
       ...(site.show.faq && site.faq.length ? [{
         "@type": "FAQPage", mainEntity: site.faq.map(({ q, a }) => ({

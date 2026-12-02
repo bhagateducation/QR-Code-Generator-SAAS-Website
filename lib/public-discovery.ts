@@ -24,6 +24,10 @@ ${BRAND} is a web app from ${COMPANY}. Teams can manage dynamic QR codes, update
 ## Key pages
 
 - [Product homepage](/)
+- [Link to QR code](/qr/link)
+- [Wi-Fi QR code](/qr/wifi)
+- [Books QR code](/qr/books)
+- [Restaurant menu QR code](/qr/menu)
 - [About](/about)
 - [Contact and support](/contact)
 - [Create an account](/register)

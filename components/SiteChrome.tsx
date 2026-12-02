@@ -40,7 +40,11 @@ export function SiteHeader({ show, home = false }: { show: Site["show"]; home?: 
                 {show.steps && <a href={`${base}#how-it-works`}>How it works</a>}
                 {show.pricing && <a href={`${base}#pricing`}>Pricing</a>}
                 {show.faq && <a href={`${base}#faq`}>FAQ</a>}
-                <Link href="/about">About</Link>
+                <Link href="/qr/link">Link QR</Link>
+        <Link href="/qr/wifi">Wi-Fi QR</Link>
+        <Link href="/qr/books">Book QR</Link>
+        <Link href="/qr/menu">Menu QR</Link>
+        <Link href="/about">About</Link>
                 <Link href="/contact">Contact</Link>
                 <Link href="/login">Sign in</Link>
                 <Link href="/register" className="button primary">Start free</Link>

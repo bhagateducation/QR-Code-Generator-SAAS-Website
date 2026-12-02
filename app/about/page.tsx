@@ -6,7 +6,7 @@ import { getSite } from "@/lib/site";
 import { COMPANY, COMPANY_URL, DESCRIPTION } from "@/lib/public-discovery";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 
-export const metadata: Metadata = { title: "About", description: DESCRIPTION, alternates: { canonical: "/about" }, robots: { index: true, follow: true } };
+export const metadata: Metadata = { title: "About", description: `About ${BRAND}: a dynamic QR code manager from Bhagat Education with scan analytics, team roles, an audit log and a 30-day trash for deleted codes.`, alternates: { canonical: "/about" }, robots: { index: true, follow: true } };
 
 const tone = (value: string) => ({ "--tone": value }) as React.CSSProperties;
 const points = [

@@ -6,7 +6,7 @@ import { getSite } from "@/lib/site";
 import { CONTACT_EMAIL } from "@/lib/public-discovery";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 
-export const metadata: Metadata = { title: "Contact", description: `Contact ${BRAND} support.`, alternates: { canonical: "/contact" }, robots: { index: true, follow: true } };
+export const metadata: Metadata = { title: "Contact", description: `Contact ${BRAND} support by email or through your panel for help with QR codes, plans, billing, custom domains and your account.`, alternates: { canonical: "/contact" }, robots: { index: true, follow: true } };
 
 const tone = (value: string) => ({ "--tone": value }) as React.CSSProperties;
 
