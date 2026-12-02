@@ -1085,7 +1085,11 @@ button.nav-group[aria-expanded="false"] svg { transform: rotate(-90deg); }
 @keyframes slide-down { from { opacity: 0; transform: translateY(-4px); } }
 .dropdown[open] > .menu-pop { animation: pop-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: top right; }
 .dropdown.left[open] > .menu-pop { transform-origin: top left; }
-.side nav .nav-sub { animation: slide-down 0.18s ease-out both; }
+/* Groups slide open and shut by height, so nothing pops in or jumps while the pointer moves. */
+.nav-collapse { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.22s var(--ease), opacity 0.16s; }
+.nav-collapse.open { grid-template-rows: 1fr; opacity: 1; }
+.nav-collapse > div { overflow: hidden; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .nav-collapse, button.nav-group { transition: none; } }
 .folder-tile { animation: fade-up 0.22s ease-out both; }
 .folder-tile:nth-child(2) { animation-delay: 0.03s; }
 .folder-tile:nth-child(3) { animation-delay: 0.06s; }

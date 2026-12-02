@@ -115,15 +115,11 @@ export default function Dashboard() {
   const toastId = useRef(0);
   // Pointing at a menu group opens it, leaving closes it after a short grace period; a click pins it open.
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const hoverIn = (group: string) => (event: React.PointerEvent) => {
+  // A short delay before opening (sweeping across the menu opens nothing) and a longer one before closing (small slips don't collapse it).
+  const aim = (group: string | null) => (event: React.PointerEvent) => {
     if (event.pointerType !== "mouse") return;
     clearTimeout(hoverTimer.current);
-    setHoverGroup(group);
-  };
-  const hoverOut = (event: React.PointerEvent) => {
-    if (event.pointerType !== "mouse") return;
-    clearTimeout(hoverTimer.current);
-    hoverTimer.current = setTimeout(() => setHoverGroup(null), 180);
+    hoverTimer.current = setTimeout(() => setHoverGroup(group), group ? 110 : 260);
   };
   // Sidebar: auto shows icons only on mid-size screens; the choice and width are remembered per browser.
   useEffect(() => {
@@ -414,15 +410,15 @@ export default function Dashboard() {
               // Pinned open stays open; otherwise only the pointed group is open, and with no pointer the current page's group is.
               const open = !group || pin === true || hoverGroup === group || (pin === undefined && hoverGroup === null && holdsCurrent);
               return (
-                <div key={group || "top"} onPointerEnter={group ? hoverIn(group) : undefined} onPointerLeave={group ? hoverOut : undefined}>
+                <div key={group || "top"} onPointerEnter={group ? aim(group) : undefined} onPointerLeave={group ? aim(null) : undefined}>
                   {group && (
                     <button className="nav-group" aria-expanded={open} onClick={() => setPinned((state) => ({ ...state, [group]: state[group] !== true }))}>
-                      {group === "Create QR" && !open ? "Create QR · show all" : group}
+                      {group}
                       <ChevronDown size={14} />
                     </button>
                   )}
                   {group === "Create QR" &&
-                    QR_TYPES.filter((item, index) => open || index < 5 || tool?.id === item.id).map((item) => (
+                    QR_TYPES.filter((item, index) => index < 5 || tool?.id === item.id).map((item) => (
                       <button className="nav-item nav-sub" key={item.id} title={item.name} style={toneStyle(item.tone)} aria-current={tool?.id === item.id && holdsCurrent ? "page" : undefined} onClick={() => openTool(item)}>
                         {tool?.id === item.id && holdsCurrent && <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 520, damping: 40 }} />}
                         <span className="nav-ico" style={toneStyle(item.tone)}>
@@ -431,8 +427,18 @@ export default function Dashboard() {
                         <span className="grow truncate">{item.name.replace(/ QR Codes?$| to QR Code$/, "")}</span>
                       </button>
                     ))}
-                  {open &&
-                    members.map((item) => (
+                  <div className={`nav-collapse ${open ? "open" : ""}`} inert={!open}>
+                    <div>
+                  {group === "Create QR" &&
+                    QR_TYPES.filter((item, index) => index >= 5 && tool?.id !== item.id).map((item) => (
+                      <button className="nav-item nav-sub" key={item.id} title={item.name} style={toneStyle(item.tone)} onClick={() => openTool(item)}>
+                        <span className="nav-ico" style={toneStyle(item.tone)}>
+                          <item.icon size={15} />
+                        </span>
+                        <span className="grow truncate">{item.name.replace(/ QR Codes?$| to QR Code$/, "")}</span>
+                      </button>
+                    ))}
+                  {members.map((item) => (
                       <button className={`nav-item ${group ? "nav-sub" : ""}`} key={item.id} title={item.label} style={toneStyle(item.tone)} aria-current={view === item.id && !(item.id === "codes" && editing === null && tool) ? "page" : undefined} onClick={() => (setTool(undefined), go(item.id))}>
                         {view === item.id && !(item.id === "codes" && editing === null && tool) && <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 520, damping: 40 }} />}
                         <span className="nav-ico" style={toneStyle(item.tone)}>
@@ -442,6 +448,8 @@ export default function Dashboard() {
                         {item.id === "codes" && <span className="nav-count">{data.codeCount.toLocaleString()}</span>}
                       </button>
                     ))}
+                    </div>
+                  </div>
                 </div>
               );
             })}
