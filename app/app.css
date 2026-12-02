@@ -1064,11 +1064,16 @@ button.nav-group[aria-expanded="false"] svg { transform: rotate(-90deg); }
   .app.mini .side { width: 100%; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
   .app.mini:has(> .side:hover, > .side :focus-visible) { grid-template-columns: var(--side-w) minmax(0, 1fr); transition-delay: 0.1s; }
   .app.mini .side :is(.nav-item, .side-search, .side-head, .side-user, .nav-group) { white-space: nowrap; }
-  .app.mini .side :is(.side-head .grow, .side-search span, .side-search kbd, .nav-item .grow, .nav-count, .side-user .grow, .side-user > svg, .side-toggle, .nav-group) { transition: opacity 0.14s; }
-  .app.mini .side:not(:hover, :has(:focus-visible)) :is(.side-head .grow, .side-search span, .side-search kbd, .nav-item .grow, .nav-count, .side-user .grow, .side-user > svg, .side-toggle, .nav-group) { opacity: 0; }
-  .app.mini .side:is(:hover, :has(:focus-visible)) :is(.side-head .grow, .side-search span, .side-search kbd, .nav-item .grow, .nav-count, .side-user .grow, .side-user > svg, .side-toggle, .nav-group) { transition-delay: 0.12s; }
+  .app.mini .side :is(.side-head .grow, .side-search span, .side-search kbd, .nav-item .grow, .nav-count, .side-user .grow, .side-user > svg, .side-toggle) { transition: opacity 0.14s; }
+  .app.mini .side:not(:hover, :has(:focus-visible)) :is(.side-head .grow, .side-search span, .side-search kbd, .nav-item .grow, .nav-count, .side-user .grow, .side-user > svg, .side-toggle) { opacity: 0; }
+  .app.mini .side:is(:hover, :has(:focus-visible)) :is(.side-head .grow, .side-search span, .side-search kbd, .nav-item .grow, .nav-count, .side-user .grow, .side-user > svg, .side-toggle) { transition-delay: 0.12s; }
   .app.mini .side :is(.side-plan, .panel-switch) { display: none; }
-  .app.mini .side-search { padding: 0 13px; }
+  .app.mini .side-search { padding: 0 13px; flex: none; }
+  .app.mini .side-search svg { flex: none; }
+  /* Folded: a group heading has no room for text, so it shows as a thin divider instead of blank space. */
+  button.nav-group { transition: min-height 0.2s var(--ease), margin 0.2s var(--ease), background 0.15s, color 0.15s; overflow: hidden; }
+  .app.mini .side:not(:hover, :has(:focus-visible)) button.nav-group { min-height: 1px; height: 1px; margin: 10px 6px; padding: 0; background: var(--line); font-size: 0; }
+  .app.mini .side:not(:hover, :has(:focus-visible)) button.nav-group svg { opacity: 0; }
   /* Sub-items line up with the other icons in the folded column. */
   .app.mini .nav-item.nav-sub { width: 100%; margin-left: 0; }
 }

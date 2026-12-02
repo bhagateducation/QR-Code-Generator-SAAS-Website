@@ -97,7 +97,8 @@ export default function Dashboard() {
     [editing, setEditing] = useState<QR | null | undefined>(undefined),
     [tool, setTool] = useState<QrTool | undefined>(undefined),
     [chooser, setChooser] = useState(false),
-    [openGroups, setOpenGroups] = useState<Record<string, boolean>>({}),
+    [pinned, setPinned] = useState<Record<string, boolean>>({}),
+    [hoverGroup, setHoverGroup] = useState<string | null>(null),
     [page, setPage] = useState(1),
     [filters, setFilters] = useState<Filters>(noFilters),
     [toasts, setToasts] = useState<Toast[]>([]),
@@ -112,6 +113,18 @@ export default function Dashboard() {
     [sideWidth, setSideWidth] = useState(252),
     [narrow, setNarrow] = useState(false);
   const toastId = useRef(0);
+  // Pointing at a menu group opens it, leaving closes it after a short grace period; a click pins it open.
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hoverIn = (group: string) => (event: React.PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(hoverTimer.current);
+    setHoverGroup(group);
+  };
+  const hoverOut = (event: React.PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setHoverGroup(null), 180);
+  };
   // Sidebar: auto shows icons only on mid-size screens; the choice and width are remembered per browser.
   useEffect(() => {
     try {
@@ -397,11 +410,13 @@ export default function Dashboard() {
               if (!members.length && group !== "Create QR") return null;
               // The group holding the open page starts expanded; a click on the heading shows or hides it.
               const holdsCurrent = group === "Create QR" ? view === "books" || (view === "codes" && editing === null && !!tool) : members.some((item) => item.id === view);
-              const open = !group || (openGroups[group] ?? holdsCurrent);
+              const pin = pinned[group];
+              // Pinned open stays open; otherwise only the pointed group is open, and with no pointer the current page's group is.
+              const open = !group || pin === true || hoverGroup === group || (pin === undefined && hoverGroup === null && holdsCurrent);
               return (
-                <div key={group || "top"}>
+                <div key={group || "top"} onPointerEnter={group ? hoverIn(group) : undefined} onPointerLeave={group ? hoverOut : undefined}>
                   {group && (
-                    <button className="nav-group" aria-expanded={open} onClick={() => setOpenGroups((state) => ({ ...state, [group]: !open }))}>
+                    <button className="nav-group" aria-expanded={open} onClick={() => setPinned((state) => ({ ...state, [group]: state[group] !== true }))}>
                       {group === "Create QR" && !open ? "Create QR · show all" : group}
                       <ChevronDown size={14} />
                     </button>
