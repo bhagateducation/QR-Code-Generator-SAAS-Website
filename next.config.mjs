@@ -1,5 +1,7 @@
 // React dev tooling needs eval and the HMR socket; production stays strict.
 const dev = process.env.NODE_ENV !== "production";
+// Sitemap "last modified" for fixed pages: the day this build was made, which is when their code last changed.
+const buildDate = new Date().toISOString();
 const security = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -19,6 +21,7 @@ export default {
   reactStrictMode: true,
   poweredByHeader: false,
   output: "standalone",
+  env: { BUILD_DATE: buildDate },
   experimental: { cpus: 1 },
   async headers() {
     return [

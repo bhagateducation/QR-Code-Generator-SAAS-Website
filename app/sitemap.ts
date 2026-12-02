@@ -4,7 +4,7 @@ import { getSiteOrigin } from "@/lib/site-origin";
 import { QR_TYPES } from "@/lib/qr-types";
 
 export const revalidate = 3600;
-const published = new Date("2026-11-13T00:00:00+05:30");
+const published = new Date(process.env.BUILD_DATE || "2026-11-13T00:00:00+05:30");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = getSiteOrigin();
