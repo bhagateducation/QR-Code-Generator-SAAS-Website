@@ -418,7 +418,7 @@ export default function Dashboard() {
                     </button>
                   )}
                   {group === "Create QR" &&
-                    QR_TYPES.filter((item, index) => index < 5 || tool?.id === item.id).map((item) => (
+                    QR_TYPES.filter((_, index) => index < 5).map((item) => (
                       <button className="nav-item nav-sub" key={item.id} title={item.name} style={toneStyle(item.tone)} aria-current={tool?.id === item.id && holdsCurrent ? "page" : undefined} onClick={() => openTool(item)}>
                         {tool?.id === item.id && holdsCurrent && <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 520, damping: 40 }} />}
                         <span className="nav-ico" style={toneStyle(item.tone)}>
@@ -430,8 +430,9 @@ export default function Dashboard() {
                   <div className={`nav-collapse ${open ? "open" : ""}`} inert={!open}>
                     <div>
                   {group === "Create QR" &&
-                    QR_TYPES.filter((item, index) => index >= 5 && tool?.id !== item.id).map((item) => (
-                      <button className="nav-item nav-sub" key={item.id} title={item.name} style={toneStyle(item.tone)} onClick={() => openTool(item)}>
+                    QR_TYPES.filter((_, index) => index >= 5).map((item) => (
+                      <button className="nav-item nav-sub" key={item.id} title={item.name} style={toneStyle(item.tone)} aria-current={tool?.id === item.id && holdsCurrent ? "page" : undefined} onClick={() => openTool(item)}>
+                        {tool?.id === item.id && holdsCurrent && <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 520, damping: 40 }} />}
                         <span className="nav-ico" style={toneStyle(item.tone)}>
                           <item.icon size={15} />
                         </span>
