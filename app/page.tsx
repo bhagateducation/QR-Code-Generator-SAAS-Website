@@ -58,8 +58,18 @@ const COMPARE: { name: string; text: string; value: (plan: PublicPlan) => string
 export default async function Home() {
   const [site, plans] = await Promise.all([getSite(), getPublicPlans()]);
   const demoLink = site.show.features ? "#features" : site.show.steps ? "#how-it-works" : null;
-  const telephone = process.env.PUBLIC_BUSINESS_PHONE?.trim();
-  const address = process.env.PUBLIC_BUSINESS_ADDRESS?.trim();
+  const telephone = process.env.PUBLIC_BUSINESS_PHONE?.trim() || "+91-9588070365";
+  const configuredAddress = process.env.PUBLIC_BUSINESS_ADDRESS?.trim();
+  const address = configuredAddress
+    ? { "@type": "PostalAddress", streetAddress: configuredAddress, addressCountry: "IN" }
+    : {
+        "@type": "PostalAddress",
+        streetAddress: "Meera Nagar, Budsu Rd, near Vrindavan Garden",
+        addressLocality: "Kuchaman City",
+        addressRegion: "Rajasthan",
+        postalCode: "341508",
+        addressCountry: "IN",
+      };
   const structuredData = siteOrigin && JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
