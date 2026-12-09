@@ -30,6 +30,7 @@ ${BRAND} is a web app from ${COMPANY}. Teams can manage dynamic QR codes, update
 - [Restaurant menu QR code](/qr/menu)
 - [About](/about)
 - [Contact and support](/contact)
+- [Terms of service](/terms)
 - [Create an account](/register)
 `;
 }
