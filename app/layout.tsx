@@ -22,13 +22,15 @@ const themeScript = `try{var d=document.documentElement,s=localStorage;d.dataset
 const publicInfoToolJson = JSON.stringify(publicInfoTool).replace(/</g, "\\u003c");
 const publicInfoTextJson = JSON.stringify(publicOverview()).replace(/</g, "\\u003c");
 const webMcpScript = `(() => {
+  let registeredContext;
   const register = () => {
     const context = document.modelContext || navigator.modelContext;
-    if (!context || typeof context.registerTool !== "function") return;
+    if (!context || typeof context.registerTool !== "function" || registeredContext === context) return;
     context.registerTool({
       ...${publicInfoToolJson},
       execute: async () => ({ content: [{ type: "text", text: ${publicInfoTextJson} }] }),
     });
+    registeredContext = context;
   };
   register();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", register, { once: true });
@@ -45,3 +47,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+
