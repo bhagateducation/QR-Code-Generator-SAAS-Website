@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     where: { key: "site" }, select: { updatedAt: true },
   }).catch(() => null);
   const homeModified = settings && settings.updatedAt > published ? settings.updatedAt : published;
-  return ["/", "/about", "/contact", ...QR_TYPES.map((type) => `/qr/${type.id}`)].map((path) => ({
+  return ["/", "/about", "/contact", "/terms", ...QR_TYPES.map((type) => `/qr/${type.id}`)].map((path) => ({
     url: new URL(path, origin).href,
     lastModified: path === "/" ? homeModified : published,
   }));
