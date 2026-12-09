@@ -46,6 +46,7 @@ export function SiteHeader({ show, home = false }: { show: Site["show"]; home?: 
         <Link href="/qr/menu">Menu QR</Link>
         <Link href="/about">About</Link>
                 <Link href="/contact">Contact</Link>
+                <Link href="/terms">Terms</Link>
                 <Link href="/login">Sign in</Link>
                 <Link href="/register" className="button primary">Start free</Link>
               </nav>
@@ -64,6 +65,7 @@ export function SiteFooter() {
       <span className="row-actions">
         <Link href="/about">About</Link>
         <Link href="/contact">Contact</Link>
+        <Link href="/terms">Terms</Link>
         <Link href="/login">Sign in</Link>
         <Link href="/register">Create account</Link>
       </span>
