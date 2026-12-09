@@ -6,7 +6,6 @@ import { getPublicPlans, getSite } from "@/lib/site";
 import { getSiteOrigin } from "@/lib/site-origin";
 import { checkoutConfigured } from "@/lib/payments";
 import { LiveDemo, SwapDemo, TypeGrid } from "@/components/SiteDemo";
-import AgentTool from "@/components/AgentTool";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { QR_TYPES } from "@/lib/qr-types";
 import { COMPANY, CONTACT_URL, COMPANY_URL, PROFILES, DESCRIPTION } from "@/lib/public-discovery";
@@ -97,7 +96,6 @@ export default async function Home() {
   const featured = plans.length > 2 ? plans[Math.floor(plans.length / 2)].id : plans.at(-1)?.id;
   return (
     <div className="site">
-      <AgentTool />
       {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />}
       <SiteHeader show={site.show} home />
 
